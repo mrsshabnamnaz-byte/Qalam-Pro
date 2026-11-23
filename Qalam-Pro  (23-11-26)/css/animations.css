@@ -1,0 +1,19 @@
+/* Startup screen animations. Disabled when <html> has class "reduce-motion". */
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,#2b2410 0%,#171717 60%);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-inner{position:relative;z-index:2;color:#F4E7C1}
+.logo{width:120px;filter:drop-shadow(0 0 18px #D4AF3788);animation:fadeIn 1.2s ease both,glow 3.5s ease-in-out 1.2s infinite}
+.splash-title{font-family:"Cormorant Garamond",serif;font-size:clamp(54px,10vw,104px);margin:14px 0 4px;color:#D4AF37;font-weight:700;letter-spacing:4px;text-shadow:0 0 30px #D4AF3755;animation:reveal 1.6s .5s cubic-bezier(.2,.7,.2,1) both}
+.splash-sub{font-size:clamp(14px,2.2vw,20px);letter-spacing:2px;margin:0;animation:fadeIn 1.2s 1.3s both}
+.splash-langs{color:#D4AF37;font-size:clamp(14px,2vw,18px);letter-spacing:3px;margin:10px 0 36px;animation:fadeIn 1.2s 1.7s both}
+.splash-credit{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3vw,28px);font-style:italic;margin:0;padding-top:18px;border-top:1px solid #D4AF3766;display:inline-block;animation:fadeIn 1.4s 2.1s both}
+.splash-skip{display:block;margin:34px auto 0;background:none;border:0;color:#a89c78;font-size:12px;animation:fadeIn 1s 3s both}
+#particles span{position:absolute;bottom:-10px;border-radius:50%;background:#D4AF37;opacity:0;animation:rise linear infinite}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;letter-spacing:22px;filter:blur(8px)}to{opacity:1;letter-spacing:4px;filter:blur(0)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 32px #D4AF37cc)}}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:.7}100%{opacity:0;transform:translateY(-105vh)}}
+.reduce-motion #splash,.reduce-motion #splash *{animation:none!important;transition:none!important}
+.reduce-motion #particles{display:none}
+.reduce-motion *{transition:none!important}
+@media(prefers-reduced-motion:reduce){#particles{display:none}#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
