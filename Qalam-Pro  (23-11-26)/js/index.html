@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data: blob:; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qalam Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;700&family=Lateef&family=Noto+Nastaliq+Urdu:wght@400;700&family=Gulzar&family=Noto+Sans+Arabic:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;600&family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<!-- STARTUP SCREEN -->
+<div id="splash" role="dialog" aria-label="Qalam Pro startup">
+  <div id="particles"></div>
+  <div class="splash-inner">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+      <path d="M50 14 L64 52 L50 86 L36 52 Z" fill="#D4AF37"/>
+      <path d="M50 14 L50 56" stroke="#171717" stroke-width="2.2"/>
+      <circle cx="50" cy="58" r="4" fill="#171717"/>
+    </svg>
+    <h1 class="splash-title">Qalam Pro</h1>
+    <p class="splash-sub">Professional Multilingual Desktop Publishing</p>
+    <p class="splash-langs">Urdu • English • Sindhi</p>
+    <p class="splash-credit">Made by Mrs. Shabnam Naz Lakho</p>
+    <button id="skipSplash" class="splash-skip">Press any key or click to continue</button>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="app" hidden>
+  <header class="titlebar">
+    <button class="icon-btn" id="menuToggle" title="Menu">☰</button><button class="icon-btn" id="pagesToggle" title="Pages">▤</button>
+    <svg class="mini-logo" viewBox="0 0 100 100"><path d="M50 10 L66 52 L50 90 L34 52 Z" fill="#D4AF37"/></svg>
+    <strong>Qalam Pro</strong>
+    <span class="doc-name">Untitled Document</span>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" title="Switch Light / Dark">◐<span class="lbl"> Theme</span></button>
+    <button class="icon-btn" data-open="settingsModal">⚙<span class="lbl"> Settings</span></button>
+  </header>
+
+  <nav class="menubar" id="menubar">
+    <div class="menu"><button>File</button><div class="drop">
+      <a data-file="new">New</a><a data-tpl="open">New from Template…</a><a data-file="open">Open…</a><a data-file="save">Save</a><a data-file="saveas">Save As…</a><a data-file="download">Save a Copy to Computer (.qalam)</a><a data-file="close">Close Document</a><a data-file="recent">Recent Documents…</a><hr><a data-cloud="account">Cloud Account (sign in / out)…</a><a data-cloud="save">Save to Cloud ☁</a><a data-cloud="open">Open from Cloud…</a><a data-cloud="sync">Sync Now</a><hr>
+      <a data-imp="inp">Import → InPage Files (.inp)…</a><a data-imp="docx">Import DOCX…</a><a data-imp="rtf">Import RTF…</a><a data-imp="txt">Import Text (.txt)…</a><hr>
+      <a data-out="pdf">Export PDF…</a><a data-out="docx">Export DOCX</a><a data-out="txt">Export TXT</a><a data-out="print">Print…</a><a data-out="preview">Print Preview</a></div></div>
+    <div class="menu"><button>Edit</button><div class="drop"><a data-cmd="undo">Undo</a><a data-cmd="redo">Redo</a><hr><a data-cmd="cut">Cut</a><a data-cmd="copy">Copy</a><a data-cmd="paste">Paste</a></div></div>
+    <div class="menu"><button>View</button><div class="drop"><a id="viewPages">Toggle Pages Panel</a><a data-pl="rulers">Show / Hide Rulers</a><a data-pl="single">Single Page View</a><a data-pl="multi">Multiple Page View</a></div></div>
+    <div class="menu"><button>Insert</button><div class="drop"><a data-open="tableModal">Table…</a><a data-cmd="image">Image…</a><a data-open="symbolModal">Symbol…</a><a data-pl="pagebreak">Page Break</a></div></div>
+    <div class="menu"><button>Format</button><div class="drop"><a data-cmd="bold">Bold</a><a data-cmd="italic">Italic</a><a data-cmd="underline">Underline</a><a data-cmd="strikeThrough">Strikethrough</a><a data-cmd="superscript">Superscript</a><a data-cmd="subscript">Subscript</a><hr><a data-cmd="removeFormat">Clear Formatting</a><a data-fonts>Font Library…</a><a data-dir="rtl">Paragraph: Right-to-Left</a><a data-dir="ltr">Paragraph: Left-to-Right</a><a data-dir="auto">Paragraph: Automatic</a></div></div>
+    <div class="menu"><button>Page Layout</button><div class="drop"><a data-open="setupModal">Page Setup (size, margins, border)…</a><a data-open="hfModal">Header, Footer &amp; Page Numbers…</a><a data-pl="portrait">Portrait</a><a data-pl="landscape">Landscape</a><hr><a data-pl="pagebreak">Insert Page Break</a><a data-pl="rmbreak">Remove Page Break</a><a data-pl="addpage">Add Page</a><a data-pl="delpage">Delete Current Page</a></div></div>
+    <div class="menu"><button>Tools</button><div class="drop"><a data-lang="ur">Language: Urdu</a><a data-lang="en">Language: English</a><a data-lang="sd">Language: Sindhi</a><a data-phonetic>Toggle Phonetic (Ctrl+Space)</a><a data-kb>On-screen Keyboard</a><a data-tpl="open">Templates Gallery…</a><a data-tpl="save">Save Document as Template…</a></div></div>
+    <div class="menu"><button>Window</button><div class="drop"><a data-file="open">Document Manager</a></div></div>
+    <div class="menu"><button>Help</button><div class="drop"><a data-open="aboutModal">About Qalam Pro</a></div></div>
+  </nav>
+
+  <div class="quickbar">
+    <button data-file="new" title="New">🗎<span class="lbl"> New</span></button><button data-file="open" title="Open">📂<span class="lbl"> Open</span></button>
+    <button data-file="save" title="Save (Ctrl+S)">💾<span class="lbl"> Save</span></button><button data-tpl="open" title="Templates">▦<span class="lbl"> Templates</span></button><span class="sep"></span>
+    <button data-cmd="undo" title="Undo">↶<span class="lbl"> Undo</span></button><button data-cmd="redo" title="Redo">↷<span class="lbl"> Redo</span></button><span class="sep"></span>
+    <button data-out="print" title="Print">⎙<span class="lbl"> Print</span></button><button data-out="pdf" title="Export PDF">⇩<span class="lbl"> Export PDF</span></button>
+  </div>
+
+  <section class="ribbon">
+    <div class="tabs" id="ribbonTabs">
+      <button class="active" data-tab="home">Home</button><button data-tab="insert">Insert</button><button data-tab="table">Table</button><button data-tab="picture">Picture</button>
+      <button data-tab="layout">Page Layout</button><button data-tab="view">View</button>
+    </div>
+    <div class="panels">
+      <div class="panel active" id="tab-home">
+        <div class="group"><label>Clipboard</label><div class="row"><button data-cmd="cut">✂ Cut</button><button data-cmd="copy">⧉ Copy</button><button data-cmd="paste">📋 Paste</button></div></div>
+        <div class="group"><label>Font</label><div class="row">
+          <select id="fontFamily" title="Font family">
+            <option>Noto Naskh Arabic</option><option>Lateef</option><option>Arial</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Tahoma</option><option>Courier New</option></select>
+          <input id="fontSize" class="sm" type="number" min="8" max="96" value="14" list="sizes" title="Font size (pt)">
+          <button data-fonts title="Font library: search, favorites, upload">Aa Fonts…</button><datalist id="sizes"><option>8<option>10<option>12<option>14<option>16<option>18<option>24<option>36<option>48<option>72<option>96</datalist></div></div>
+        <div class="group"><label>Style</label><div class="row">
+          <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+          <button data-cmd="subscript" title="Subscript">x₂</button><button data-cmd="superscript" title="Superscript">x²</button></div></div>
+        <div class="group"><label>Color</label><div class="row">
+          <label class="color">A Text <input type="color" id="textColor" value="#000000"></label>
+          <label class="color">🖍 Highlight <input type="color" id="hiliteColor" value="#ffff00"></label></div></div>
+        <div class="group"><label>Paragraph</label><div class="row">
+          <button data-cmd="justifyLeft">⇤ Left</button><button data-cmd="justifyCenter">≡ Center</button><button data-cmd="justifyRight">⇥ Right</button><button data-cmd="justifyFull">☰ Justify</button></div></div>
+        <div class="group"><label>Spacing</label><div class="row">
+          <select id="lineSpacing" title="Line spacing"><option value="1">Line 1.0</option><option value="1.15">Line 1.15</option><option value="1.5">Line 1.5</option><option value="2">Line 2.0</option><option value="2.5">Line 2.5</option><option value="3">Line 3.0</option></select>
+          <select id="charSpacing" title="Character spacing"><option value="normal">Chars normal</option><option value="0.5pt">Chars +0.5pt</option><option value="1pt">Chars +1pt</option><option value="2pt">Chars +2pt</option><option value="-0.5pt">Chars -0.5pt</option></select></div></div>
+        <div class="group"><label>Lists</label><div class="row"><button data-cmd="insertUnorderedList">• Bullets</button><button data-cmd="insertOrderedList">1. Numbering</button><button data-cmd="removeFormat">⌫ Clear</button></div></div>
+        <div class="group"><label>Language</label><div class="row">
+          <select id="langSelect" title="Typing language"><option value="en">English</option><option value="ur">Urdu اردو</option><option value="sd">Sindhi سنڌي</option></select>
+          <button id="phoneticBtn" title="Phonetic typing (Ctrl+Space)">⌨ Phonetic</button>
+          <button data-dir="rtl" title="Right-to-left paragraph">¶ RTL</button><button data-dir="ltr" title="Left-to-right paragraph">¶ LTR</button><button data-dir="auto" title="Automatic direction">¶ Auto</button><button data-kb title="Show or hide the on-screen keyboard">🎹 Keyboard</button></div></div>
+      </div>
+      <div class="panel" id="tab-insert"><div class="group"><label>Insert</label><div class="row">
+        <button data-open="tableModal">▦ Table</button><button data-cmd="image">🖼 Image</button><button data-open="symbolModal">Ω Symbol</button></div></div></div>
+      <div class="panel" id="tab-picture">
+        <div class="group"><label>Size (click a picture on the page first)</label><div class="row">
+          <label class="color">Width mm <input type="number" id="pcW" min="5" max="500" step="1"></label>
+          <label class="color">Height mm <input type="number" id="pcH" min="5" max="700" step="1"></label>
+          <label class="color"><input type="checkbox" id="pcLock" checked> Keep shape</label></div></div>
+        <div class="group"><label>Quick size (of the text width)</label><div class="row">
+          <button data-pc="25">25%</button><button data-pc="50">50%</button><button data-pc="75">75%</button><button data-pc="100">100%</button><button data-pc="orig">Original</button></div></div>
+        <div class="group"><label>Position</label><div class="row"><button data-pc="left">⇤ Left</button><button data-pc="center">≡ Centre</button><button data-pc="right">⇥ Right</button></div></div>
+        <div class="group"><label>Picture</label><div class="row"><button data-pc="del">🗑 Delete picture</button></div></div>
+      </div>
+      <div class="panel" id="tab-table">
+        <div class="group"><label>Border (click inside a table first)</label><div class="row">
+          <select id="tbWidth" title="Border thickness"><option value="0">No border</option><option value="0.5">0.5 pt – very thin</option><option value="1" selected>1 pt – thin</option><option value="1.5">1.5 pt</option><option value="2.25">2.25 pt</option><option value="3">3 pt – thick</option><option value="4.5">4.5 pt – thicker</option><option value="6">6 pt – very thick</option></select>
+          <select id="tbStyle" title="Border style"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option><option value="double">Double</option></select>
+          <label class="color">Colour <input type="color" id="tbColor" value="#333333"></label>
+          <select id="tbScope" title="Apply to"><option value="table">Whole table</option><option value="row">This row</option><option value="col">This column</option><option value="cell">This cell</option></select>
+          <button data-tb="border">Apply border</button></div></div>
+        <div class="group"><label>Rows &amp; columns</label><div class="row">
+          <button data-tb="rowAbove">＋ Row above</button><button data-tb="rowBelow">＋ Row below</button><button data-tb="rowDel">✕ Row</button>
+          <button data-tb="colLeft">＋ Column left</button><button data-tb="colRight">＋ Column right</button><button data-tb="colDel">✕ Column</button></div></div>
+        <div class="group"><label>Colour &amp; delete</label><div class="row">
+          <label class="color">Shade <input type="color" id="tbShade" value="#fff2a8"></label><button data-tb="shade">Apply shade</button><button data-tb="unshade">No shade</button><button data-tb="del">🗑 Delete table</button></div></div>
+      </div>
+      <div class="panel" id="tab-layout">
+        <div class="group"><label>Page</label><div class="row">
+          <select id="pgSize"><option>A4</option><option>A5</option><option>Legal</option><option>Custom</option></select>
+          <select id="pgOrient"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select>
+          <select id="pgCols"><option value="1">1 column</option><option value="2">2 columns</option><option value="3">3 columns</option></select>
+          <button data-open="setupModal">⚙ Page Setup</button></div></div>
+        <div class="group"><label>Header &amp; Footer</label><div class="row"><button data-open="hfModal">▭ Header / Footer / Numbers</button></div></div>
+        <div class="group"><label>Pages</label><div class="row"><button data-pl="pagebreak">⤓ Page Break</button><button data-pl="rmbreak">✖ Remove Break</button><button data-pl="addpage">＋ Add Page</button><button data-pl="delpage">🗑 Delete Page</button></div></div></div>
+      <div class="panel" id="tab-view">
+        <div class="group"><label>Zoom</label><div class="row"><select id="zoomSel"><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>
+          <button data-pl="fitwidth">↔ Fit width</button><button data-pl="single">▯ Single Page</button><button data-pl="multi">▯▯ Multiple Pages</button></div></div>
+        <div class="group"><label>Show</label><div class="row"><button id="viewPages2">Pages Panel</button><button data-pl="rulers">📏 Rulers</button></div></div></div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <aside class="pages-panel" id="pagesPanel"><h3>Pages</h3>
+      <div class="row pp-tools"><button data-pl="addpage" title="Add page">＋ Add</button><button data-pl="delpage" title="Delete current page">🗑 Delete</button></div>
+      <div id="thumbList"></div></aside>
+    <div class="canvas-col"><div id="hRuler"></div>
+    <div class="canvas" id="canvas"><div id="zoomBox"><div id="zoomWrap" class="zwrap">
+      <div id="sheets"></div>
+      <div class="page" id="page1" contenteditable="true" spellcheck="false" aria-label="Document page"></div>
+      <div id="hfLayer" class="hflayer"></div><div id="vRuler" class="vr"></div>
+    </div></div></div></div>
+  </main>
+
+  <footer class="statusbar">
+    <span id="pageStat">Page 1 of 1</span><span id="sizeStat">A4 Portrait</span><span id="langStatus">English</span><span id="wordCount">Words: 0</span>
+    <span id="cloudStat" class="clickable" data-open="cloudModal">☁ Not signed in</span><div class="spacer"></div><span class="brand">Qalam Pro</span>
+  </footer>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="aboutModal" hidden><div class="card about">
+  <svg class="logo sm-logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M50 14 L64 52 L50 86 L36 52 Z" fill="#D4AF37"/></svg>
+  <h2>Qalam Pro</h2><p>Professional Multilingual Desktop Publishing</p>
+  <p class="gold">Urdu • English • Sindhi</p><p class="credit">Made by Mrs. Shabnam Naz Lakho</p>
+  <button class="btn" data-close>Close</button></div></div>
+
+<div class="modal" id="settingsModal" hidden><div class="card scroll set-card">
+  <h2>Settings</h2>
+  <h4>Appearance</h4>
+  <label class="setting"><span>Dark Mode</span><input type="checkbox" id="setDark"></label>
+  <label class="setting"><span>Reduce animations</span><input type="checkbox" id="setReduce"></label>
+  <label class="setting"><span>Show startup screen</span><input type="checkbox" id="setSplash"></label>
+  <h4>New documents</h4>
+  <label class="setting"><span>Default language</span><select id="pfLang"><option value="en">English</option><option value="ur">Urdu اردو</option><option value="sd">Sindhi سنڌي</option></select></label>
+  <label class="setting"><span>Default font</span><select id="pfFont"></select></label>
+  <label class="setting"><span>Default font size (pt)</span><input type="number" id="pfSize" min="8" max="96"></label>
+  <label class="setting"><span>Default page size</span><select id="pfPage"><option>A4</option><option>A5</option><option>Legal</option></select></label>
+  <label class="setting"><span>Default orientation</span><select id="pfOrient"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+  <label class="setting"><span>Margins top / bottom (mm)</span><span><input type="number" id="pfMT" min="0" max="100"> <input type="number" id="pfMB" min="0" max="100"></span></label>
+  <label class="setting"><span>Margins left / right (mm)</span><span><input type="number" id="pfML" min="0" max="100"> <input type="number" id="pfMR" min="0" max="100"></span></label>
+  <h4>Saving</h4>
+  <label class="setting"><span>AutoSave</span><input type="checkbox" id="setAuto"></label>
+  <label class="setting"><span>AutoSave every</span><select id="pfAutoSec"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option></select></label>
+  <h4>Keyboard</h4>
+  <label class="setting"><span>Open the on-screen keyboard at start</span><input type="checkbox" id="pfKbOpen"></label>
+  <label class="setting"><span>My keyboard types Urdu/Sindhi letters directly</span><input type="checkbox" id="pfKbPhys"></label>
+  <h4>Cloud account</h4>
+  <p class="hint">Sign in, sign out and sync are in the cloud window.</p><button class="btn" id="cloudFromSettings">☁ Cloud account…</button>
+  <p class="hint">Changes are saved automatically in this browser. Page size, margins and language apply to NEW documents. Default font and size apply to text that has no font of its own.</p>
+  <button class="btn" data-close>Done</button> <button class="btn" id="pfReset">Reset all</button></div></div>
+
+<input type="file" id="imgInput" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+<div class="modal" id="tableModal" hidden><div class="card"><h2>Insert Table</h2>
+  <label class="setting"><span>Rows</span><input type="number" id="tblRows" value="3" min="1" max="30"></label>
+  <label class="setting"><span>Columns</span><input type="number" id="tblCols" value="3" min="1" max="12"></label>
+  <button class="btn" id="insertTableBtn">Insert</button> <button class="btn" data-close>Cancel</button></div></div>
+<div class="modal" id="symbolModal" hidden><div class="card sym-card"><h2>Symbols</h2><div id="symbolGrid"></div>
+  <button class="btn" data-close>Close</button></div></div>
+<div class="modal" id="setupModal" hidden><div class="card scroll"><h2>Page Setup</h2><p class="hint">All sizes are in millimetres (mm).</p>
+  <label class="setting"><span>Margin top / bottom</span><span><input type="number" id="mT"> <input type="number" id="mB"></span></label>
+  <label class="setting"><span>Margin left / right</span><span><input type="number" id="mL"> <input type="number" id="mR"></span></label>
+  <label class="setting"><span>Custom size width / height</span><span><input type="number" id="cW"> <input type="number" id="cH"></span></label>
+  <label class="setting"><span>Page border</span><select id="bStyle"><option value="none">None</option><option value="solid">Solid</option><option value="double">Double</option><option value="dashed">Dashed</option></select></label>
+  <label class="setting"><span>Border colour</span><input type="color" id="bColor" value="#000000"></label>
+  <label class="setting"><span>Border distance from edge</span><input type="number" id="bInset"></label>
+  <button class="btn" id="setupApply">Apply</button> <button class="btn" data-close>Cancel</button></div></div>
+<div class="modal" id="hfModal" hidden><div class="card scroll"><h2>Header, Footer &amp; Numbers</h2>
+  <label class="setting"><span>Header text</span><input type="text" id="hText"></label>
+  <label class="setting"><span>Footer text</span><input type="text" id="fText"></label>
+  <label class="setting"><span>Page numbers</span><select id="numPos"><option value="none">None</option><option value="footer-center">Footer – centre</option><option value="footer-left">Footer – left</option><option value="footer-right">Footer – right</option><option value="header-center">Header – centre</option><option value="header-left">Header – left</option><option value="header-right">Header – right</option></select></label>
+  <label class="setting"><span>Number style</span><select id="numFmt"><option value="1">1</option><option value="page">Page 1</option><option value="of">Page 1 of N</option><option value="ur">۱ ۲ ۳ (Urdu digits)</option></select></label>
+  <p class="hint">In header/footer text you can type {page} and {pages}.</p>
+  <button class="btn" id="hfApply">Apply</button> <button class="btn" data-close>Cancel</button></div></div>
+<div class="modal" id="tplModal" hidden><div class="card tpl-card">
+  <div class="tpl-top"><h2>Templates</h2><input id="tplSearch" type="search" placeholder="Search templates…"><button class="btn" data-close>Close</button></div>
+  <div class="tpl-cats" id="tplCats"></div>
+  <div class="tpl-body"><div id="tplGrid"></div>
+    <div id="tplPrev"><div id="tplPrevBox"></div><h3 id="tplPrevName"></h3><p id="tplPrevDesc" class="hint"></p>
+      <button class="btn" id="tplOpen">Open &amp; Edit</button> <button class="btn" id="tplDel" hidden>Delete</button></div></div>
+</div></div>
+<div class="modal" id="cloudModal" hidden><div class="card scroll"><h2>☁ Cloud Account</h2><div id="cloudBody"></div><button class="btn" data-close>Close</button></div></div>
+<input type="file" id="impInput" hidden>
+<div id="printBar" hidden><b>Print Preview</b><label>Pages <input id="prRange" placeholder="all  (e.g. 1-3,5)"></label><span id="prInfo"></span><span id="prHint"></span>
+  <button class="btn" id="prPrint">🖨 Print / Save as PDF</button><button class="btn" id="prClose">Close</button></div>
+<div id="printArea"></div><style id="pageRule"></style>
+<div class="modal" id="reportModal" hidden><div class="card scroll"><h2 id="reportTitle">Report</h2><div id="reportBody"></div><button class="btn" data-close>Close</button></div></div>
+<input type="file" id="fontInput" accept=".ttf,.otf,.woff,.woff2" hidden>
+<div class="modal" id="fontModal" hidden><div class="card tpl-card">
+  <div class="tpl-top"><h2>Font Library</h2><input id="fontSearch" type="search" placeholder="Search fonts…"><button class="btn" data-close>Close</button></div>
+  <div class="tpl-cats" id="fontCats"></div><div id="fontList"></div>
+  <div class="mgr-foot"><button class="btn" id="fontUpload">⬆ Upload font (TTF, OTF, WOFF, WOFF2)</button>
+    <span class="hint" style="flex:1 1 300px">Uploaded fonts stay on this computer only. Fonts whose licence forbids embedding are refused. Windows/Mac fonts (Arial, Calibri…) are not bundled: they show only if installed on your computer.</span></div>
+</div></div>
+<input type="file" id="qalamInput" accept=".qalam" hidden>
+<div class="modal" id="mgrModal" hidden><div class="card tpl-card">
+  <div class="tpl-top"><h2 id="mgrTitle">Documents</h2><input id="mgrSearch" type="search" placeholder="Search documents…"><button class="btn" data-close>Close</button></div>
+  <div class="tpl-body" style="margin-top:12px"><div id="mgrSide"></div><div id="mgrList"></div></div>
+  <div class="mgr-foot"><span id="mgrSaveRow" hidden>Name <input id="saveName" type="text"> Folder <select id="saveFolder"></select> <button class="btn" id="saveGo">Save</button></span>
+    <button class="btn" id="mgrNewFolder">＋ New folder</button><button class="btn" id="mgrImport">Open a .qalam file from my computer…</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<script src="js/vendor/jszip.min.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/vendor/mammoth.browser.min.js"></script>
+<script src="js/vendor/docx.umd.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/script.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/phonetic.js"></script>
+<script src="js/language.js"></script>
+<script src="js/layouts.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/page-layout.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/qalam-format.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/files.js"></script>
+<script src="js/font-meta.js"></script>
+<script src="js/fonts.js"></script>
+<script src="js/rtf-import.js"></script>
+<script src="js/docx-export.js"></script>
+<script src="js/pdf-export.js"></script>
+<script src="js/document-import.js"></script>
+<script src="js/cfb-reader.js"></script>
+<script src="js/inpage-decoder.js"></script>
+<script src="js/inpage-import.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/table-tools.js"></script>
+<script src="js/picture-tools.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/prefs.js"></script>
+<script src="js/selfcheck.js"></script>
+</body>
+</html>
